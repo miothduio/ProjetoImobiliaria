@@ -125,7 +125,7 @@ O script roda o roteiro `backend/TESTES-JWT.md` inteiro e mostra ✓/✗ em cada
 - [x] Painel com totais e gráficos (imóveis por bairro, ofertas por situação, imóveis por finalidade e por situação), com dica ao passar o mouse e tabela
 - [x] Vitrine mostra a situação em cada card ("Disponível" ou "Indisponível no momento"); os disponíveis vêm primeiro e o filtro "Situação › Só disponíveis" esconde os outros
 - [x] Usuários: cadastrar, buscar, editar, trocar perfil e excluir com confirmação (o admin não exclui a si mesmo)
-- [x] Imóveis (admin): lista com busca, filtros de situação e finalidade e paginação; cadastro e edição com validação (tipo, bairro, finalidade, preços, características, endereço); fotos (enviar várias, escolher a capa, excluir); exclusão com confirmação avisando que ofertas, contratos, favoritos e fotos vão junto
+- [x] Imóveis (admin): lista com busca, filtros de situação e finalidade e paginação; cadastro e edição com validação (tipo, bairro, finalidade, preços, características, endereço); CEP preenche rua, bairro e cidade (ViaCEP, com BrasilAPI de reserva); bairro e tipo novos são cadastrados no próprio formulário, com a cidade sugerida pela lista de municípios do IBGE; fotos (enviar várias, escolher a capa, excluir); exclusão com confirmação avisando que ofertas, contratos, favoritos e fotos vão junto
 - [x] Carregando, sem resultados e erro amigável em todas as telas novas; regras testadas na seção 8 do `npm run testar:api`
 
 

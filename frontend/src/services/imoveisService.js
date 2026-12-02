@@ -116,3 +116,15 @@ export async function definirFotoCapa(fotoId) {
 export async function excluirFoto(fotoId) {
   await api.delete(`/fotos/${fotoId}`)
 }
+
+/** POST /bairros (só ADMIN) -> 201 com Location. Devolve o id do bairro criado. */
+export async function criarBairro({ nome, cidade, estado, cepInicial }) {
+  const { headers } = await api.post('/bairros', { nome, cidade, estado, cepInicial })
+  return idDoLocation(headers)
+}
+
+/** POST /tipos-imoveis (só ADMIN) -> 201 com Location. Devolve o id do tipo criado. */
+export async function criarTipoImovel({ nome, descricao }) {
+  const { headers } = await api.post('/tipos-imoveis', { nome, descricao })
+  return idDoLocation(headers)
+}

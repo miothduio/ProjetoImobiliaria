@@ -2368,3 +2368,59 @@ textarea:focus-visible {
   margin: 0 auto 6px;
   border: 1px solid #ccc;
 }
+
+/* CEP com preenchimento automático e cadastro de bairro/tipo novo no formulário de imóvel */
+
+.campo--consulta-cep {
+  justify-content: flex-end;
+}
+
+@media (min-width: 560px) {
+  .campo--consulta-cep {
+    padding-top: 16px;
+  }
+
+  .formulario__linha--bairro {
+    grid-template-columns: 2fr 2fr 80px;
+  }
+}
+
+.consulta-cep {
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.consulta-cep--buscando {
+  border-color: #9fb3c8;
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+}
+
+.consulta-cep--ok {
+  border-color: #9fcf9f;
+  background: #eaf7ea;
+  color: #1f5f1f;
+}
+
+.consulta-cep--erro {
+  border-color: #e0a0a0;
+  background: #fdeeee;
+  color: #a00;
+}
+
+.novo-cadastro {
+  padding: 8px 10px;
+  border: 1px dashed #9fb3c8;
+  background: #f6f9fc;
+}
+
+.novo-cadastro__titulo {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--azul-escuro);
+}
