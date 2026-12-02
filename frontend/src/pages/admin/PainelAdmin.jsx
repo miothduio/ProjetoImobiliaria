@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../auth/contexto.js'
+import { PERFIS } from '../../auth/sessao.js'
 import { Carregando, MensagemErro } from '../../components/Feedback.jsx'
 import { BarraSegmentada, BarrasHorizontais } from '../../components/Graficos.jsx'
 import { useDados } from '../../hooks/useDados.js'
@@ -24,6 +26,7 @@ function Total({ rotulo, valor, detalhe, para }) {
 
 /** Painel: totais (cada um leva à lista filtrada) e três gráficos. */
 export default function PainelAdmin() {
+  const { sessao } = useAuth()
   const { status, dados, erro, recarregar, atualizando } = useDados(({ signal }) => buscarPainel({ signal }), [])
 
   if (status === 'carregando') return <Carregando texto="Carregando o painel…" />
@@ -46,7 +49,7 @@ export default function PainelAdmin() {
           rotulo="Imóveis disponíveis"
           valor={totais.imoveisDisponiveis}
           detalhe={`de ${totais.imoveis} cadastrados`}
-          para="/"
+          para={sessao.perfil === PERFIS.ADMIN ? '/admin/imoveis' : '/'}
         />
         <Total rotulo="Ofertas pendentes" valor={totais.ofertasPendentes} detalhe="esperando resposta" para="/admin/ofertas?status=PENDENTE" />
         <Total

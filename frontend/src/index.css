@@ -2199,3 +2199,232 @@ textarea:focus-visible {
     animation: none;
   }
 }
+
+/* =====================================================================
+   Gestão de imóveis (admin): formulário em grupos e fotos
+   ===================================================================== */
+
+.cabecalho-secao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+}
+
+.cabecalho-secao h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+  font-weight: normal;
+  color: var(--titulo-post);
+}
+
+.cabecalho-secao p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.grupo-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 4px;
+  padding: 8px 12px 12px;
+  border: 1px solid #9fb3c8;
+  background: #fff;
+}
+
+.grupo-campos legend {
+  padding: 1px 8px;
+  border: 1px solid #9fb3c8;
+  background: linear-gradient(var(--azul-claro), #c9d8ea);
+  font-family: var(--fonte-caixa);
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--azul-escuro);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+@media (min-width: 560px) {
+  .formulario__linha--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .formulario__linha--endereco {
+    grid-template-columns: 3fr 1fr;
+  }
+}
+
+.campo__rotulo {
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.campo__valor {
+  margin: 2px 0 0;
+}
+
+.selo--destaque {
+  display: inline-block;
+  margin-top: 4px;
+  border-color: var(--amarelo-borda);
+  background: var(--amarelo);
+  color: #7a5a00;
+}
+
+.fotos-admin {
+  margin-top: 14px;
+}
+
+.fotos-admin__nome {
+  overflow: hidden;
+  font-size: 10px;
+  color: #666;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fotos-admin__enviar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.fotos-admin__enviar .dica {
+  flex: 1 1 220px;
+}
+
+.fotos-admin .alerta p {
+  margin: 0;
+}
+
+.fotos-admin__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fotos-admin__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+}
+
+.fotos-admin__item--capa {
+  border-color: var(--amarelo-borda);
+  background: var(--amarelo);
+}
+
+.fotos-admin__foto {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #ddd;
+  background: #eee;
+}
+
+.fotos-admin__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fotos-admin__selo {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 0 5px;
+  border: 1px solid var(--amarelo-borda);
+  background: var(--amarelo);
+  font-size: 10px;
+  font-weight: bold;
+  color: #7a5a00;
+}
+
+.fotos-admin__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fotos-admin__acoes .botao {
+  flex: 1 1 auto;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+.fotos-admin__previa {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  margin: 0 auto 6px;
+  border: 1px solid #ccc;
+}
+
+/* CEP com preenchimento automático e cadastro de bairro/tipo novo no formulário de imóvel */
+
+.campo--consulta-cep {
+  justify-content: flex-end;
+}
+
+@media (min-width: 560px) {
+  .campo--consulta-cep {
+    padding-top: 16px;
+  }
+
+  .formulario__linha--bairro {
+    grid-template-columns: 2fr 2fr 80px;
+  }
+}
+
+.consulta-cep {
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.consulta-cep--buscando {
+  border-color: #9fb3c8;
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+}
+
+.consulta-cep--ok {
+  border-color: #9fcf9f;
+  background: #eaf7ea;
+  color: #1f5f1f;
+}
+
+.consulta-cep--erro {
+  border-color: #e0a0a0;
+  background: #fdeeee;
+  color: #a00;
+}
+
+.novo-cadastro {
+  padding: 8px 10px;
+  border: 1px dashed #9fb3c8;
+  background: #f6f9fc;
+}
+
+.novo-cadastro__titulo {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--azul-escuro);
+}

@@ -72,6 +72,7 @@ Acesse **http://localhost:5173**. Para mudar o endereço do backend (`VITE_API_U
 | `/` vitrine (filtros, ordenação, paginação, ☆ favoritar), `/imoveis/:id` detalhe (fazer oferta), `/contato`, `/login` | todos |
 | `/cliente` resumo, `/cliente/ofertas`, `/cliente/favoritos`, `/cliente/contratos` (assinar) | cliente (`USER`) |
 | `/admin` painel com gráficos, `/admin/ofertas`, `/admin/contratos` | admin e corretor |
+| `/admin/imoveis` lista, `/admin/imoveis/novo` cadastro, `/admin/imoveis/:id/editar` edição e fotos | só admin |
 | `/admin/usuarios` | só admin |
 
 Sem login, as rotas protegidas mandam para `/login` e, depois de entrar, voltam para onde a pessoa estava. Com o perfil errado aparece "Acesso negado". Quando o token expira (2 h) ou o backend responde 401, a sessão é encerrada.
@@ -124,6 +125,7 @@ O script roda o roteiro `backend/TESTES-JWT.md` inteiro e mostra ✓/✗ em cada
 - [x] Painel com totais e gráficos (imóveis por bairro, ofertas por situação, imóveis por finalidade e por situação), com dica ao passar o mouse e tabela
 - [x] Vitrine mostra a situação em cada card ("Disponível" ou "Indisponível no momento"); os disponíveis vêm primeiro e o filtro "Situação › Só disponíveis" esconde os outros
 - [x] Usuários: cadastrar, buscar, editar, trocar perfil e excluir com confirmação (o admin não exclui a si mesmo)
+- [x] Imóveis (admin): lista com busca, filtros de situação e finalidade e paginação; cadastro e edição com validação (tipo, bairro, finalidade, preços, características, endereço); CEP preenche rua, bairro e cidade (ViaCEP, com BrasilAPI de reserva); bairro e tipo novos são cadastrados no próprio formulário, com a cidade sugerida pela lista de municípios do IBGE; fotos já no cadastro (com prévia e escolha da capa, enviadas ao salvar) e na edição (enviar várias, trocar a capa, excluir); exclusão com confirmação avisando que ofertas, contratos, favoritos e fotos vão junto
 - [x] Carregando, sem resultados e erro amigável em todas as telas novas; regras testadas na seção 8 do `npm run testar:api`
 
 
