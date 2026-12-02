@@ -10,6 +10,7 @@ import {
   criarBairro,
   criarImovel,
   criarTipoImovel,
+  enviarFoto,
   listarBairros,
   listarTiposImovel,
 } from '../../services/imoveisService.js'
@@ -18,6 +19,7 @@ import { normalizar, valorParaCampo } from '../../utils/imovel.js'
 import { situacaoImovel } from '../../utils/situacoes.js'
 import { lerValorEmReais, validarObrigatorio } from '../../utils/validacao.js'
 import FotosDoImovel from './FotosDoImovel.jsx'
+import FotosPendentes from './FotosPendentes.jsx'
 
 const FINALIDADES = [
   { valor: 'VENDA', rotulo: 'Venda' },
@@ -181,7 +183,8 @@ function FormImovel({ imovel, tipos: tiposIniciais, bairros: bairrosIniciais }) 
   const [tipos, setTipos] = useState(tiposIniciais)
   const [bairros, setBairros] = useState(bairrosIniciais)
   const [tentou, setTentou] = useState(false)
-  const [estado, setEstado] = useState({ enviando: false, erro: null })
+  const [estado, setEstado] = useState({ enviando: false, erro: null, progresso: null })
+  const [fotosPendentes, setFotosPendentes] = useState([]) // só no cadastro: enviadas depois do POST
   const [consultaCep, setConsultaCep] = useState({ status: 'parado', texto: null })
   const ultimoCep = useRef(campos.cep.replace(/\D/g, ''))
   const pedidoCep = useRef(null)
@@ -291,23 +294,41 @@ function FormImovel({ imovel, tipos: tiposIniciais, bairros: bairrosIniciais }) 
     return id
   }
 
+  /** Envia as fotos escolhidas no cadastro, uma por vez, a capa primeiro (o backend faz da 1ª a capa). */
+  async function enviarFotosPendentes(imovelId) {
+    let enviadas = 0
+    const falhas = []
+    for (const [i, foto] of fotosPendentes.entries()) {
+      setEstado((e) => ({ ...e, progresso: `Enviando foto ${i + 1} de ${fotosPendentes.length}…` }))
+      try {
+        await enviarFoto(imovelId, foto.arquivo)
+        enviadas += 1
+      } catch (error) {
+        falhas.push(`${foto.arquivo.name} (${mensagemDeErro(error, 'falha no envio')}).`)
+      }
+    }
+    return { enviadas, falhas }
+  }
+
   async function salvar(evento) {
     evento.preventDefault()
     setTentou(true)
     if (Object.values(erros).some(Boolean)) {
-      setEstado({ enviando: false, erro: 'Confira os campos marcados em vermelho.' })
+      setEstado({ enviando: false, erro: 'Confira os campos marcados em vermelho.', progresso: null })
       return
     }
-    setEstado({ enviando: true, erro: null })
+    setEstado({ enviando: true, erro: null, progresso: null })
     try {
       const dados = { ...corpo, tipoImovel: { id: await resolverTipo() }, bairro: { id: await resolverBairro() } }
       if (novo) {
         const id = await criarImovel({ ...dados, status: 'DISPONIVEL' })
         if (id) {
-          navigate(`/admin/imoveis/${id}/editar`, {
-            replace: true,
-            state: { aviso: `“${dados.titulo}” cadastrado (cód. ${id}). Agora adicione as fotos abaixo.` },
-          })
+          const { enviadas, falhas } = await enviarFotosPendentes(id)
+          let aviso = `“${dados.titulo}” cadastrado (cód. ${id})`
+          if (fotosPendentes.length === 0) aviso += '. Agora adicione as fotos abaixo.'
+          else if (falhas.length === 0) aviso += enviadas === 1 ? ' com 1 foto.' : ` com ${enviadas} fotos.`
+          else aviso += `, mas ${falhas.length} foto(s) não foram enviadas: ${falhas.join(' ')} Tente de novo abaixo.`
+          navigate(`/admin/imoveis/${id}/editar`, { replace: true, state: { aviso } })
         } else {
           navigate('/admin/imoveis', { state: { aviso: `“${dados.titulo}” cadastrado.` } })
         }
@@ -317,7 +338,7 @@ function FormImovel({ imovel, tipos: tiposIniciais, bairros: bairrosIniciais }) 
         navigate('/admin/imoveis', { state: { aviso: `“${dados.titulo}” atualizado.` } })
       }
     } catch (error) {
-      setEstado({ enviando: false, erro: mensagemDeErro(error, 'Não foi possível salvar o imóvel.') })
+      setEstado({ enviando: false, erro: mensagemDeErro(error, 'Não foi possível salvar o imóvel.'), progresso: null })
     }
   }
 
@@ -511,6 +532,8 @@ function FormImovel({ imovel, tipos: tiposIniciais, bairros: bairrosIniciais }) 
         </Campo>
       </fieldset>
 
+      {novo && <FotosPendentes fotos={fotosPendentes} onMudar={setFotosPendentes} desabilitado={estado.enviando} />}
+
       {estado.erro && (
         <p className="alerta alerta--erro" role="alert">
           {estado.erro}
@@ -518,7 +541,7 @@ function FormImovel({ imovel, tipos: tiposIniciais, bairros: bairrosIniciais }) 
       )}
       <div className="formulario__acoes">
         <button type="submit" className="botao botao--destaque" disabled={estado.enviando}>
-          {estado.enviando ? 'Salvando…' : novo ? 'Cadastrar imóvel' : 'Salvar alterações'}
+          {estado.enviando ? estado.progresso || 'Salvando…' : novo ? 'Cadastrar imóvel' : 'Salvar alterações'}
         </button>
         <Link to="/admin/imoveis" className="botao botao--secundario">
           Cancelar
@@ -580,11 +603,7 @@ export default function ImovelForm() {
       {carga.status === 'ok' && !carga.atualizando && (
         <>
           <FormImovel key={carga.dados.imovel?.id ?? 'novo'} imovel={carga.dados.imovel} tipos={carga.dados.tipos} bairros={carga.dados.bairros} />
-          {novo ? (
-            <p className="dica fotos-admin__depois">As fotos são adicionadas logo depois de cadastrar.</p>
-          ) : (
-            <FotosDoImovel imovelId={Number(id)} />
-          )}
+          {!novo && <FotosDoImovel imovelId={Number(id)} />}
         </>
       )}
     </section>

@@ -2280,8 +2280,12 @@ textarea:focus-visible {
   margin-top: 14px;
 }
 
-.fotos-admin__depois {
-  margin-top: 10px;
+.fotos-admin__nome {
+  overflow: hidden;
+  font-size: 10px;
+  color: #666;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .fotos-admin__enviar {

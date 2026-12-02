@@ -4,9 +4,7 @@ import { Carregando, MensagemErro } from '../../components/Feedback.jsx'
 import { useDados } from '../../hooks/useDados.js'
 import { mensagemDeErro, urlDoBackend } from '../../services/api.js'
 import { definirFotoCapa, enviarFoto, excluirFoto, listarFotosDoImovel } from '../../services/imoveisService.js'
-
-/** Mesmo limite do backend (spring.servlet.multipart.max-file-size=10MB). */
-const TAMANHO_MAXIMO = 10 * 1024 * 1024
+import { separarFotosValidas } from '../../utils/fotos.js'
 
 /** Fotos do imóvel no admin: enviar várias de uma vez, escolher a capa e excluir. */
 export default function FotosDoImovel({ imovelId }) {
@@ -22,18 +20,7 @@ export default function FotosDoImovel({ imovelId }) {
     evento.target.value = '' // permite escolher o mesmo arquivo de novo
     if (arquivos.length === 0) return
 
-    const erros = []
-    const validos = arquivos.filter((a) => {
-      if (!a.type.startsWith('image/')) {
-        erros.push(`${a.name}: não é uma imagem.`)
-        return false
-      }
-      if (a.size > TAMANHO_MAXIMO) {
-        erros.push(`${a.name}: maior que 10 MB.`)
-        return false
-      }
-      return true
-    })
+    const { validos, erros } = separarFotosValidas(arquivos)
 
     let enviadas = 0
     for (const [i, arquivo] of validos.entries()) {
