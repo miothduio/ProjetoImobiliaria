@@ -3,7 +3,7 @@ import { useAuth } from '../../auth/contexto.js'
 import { PERFIS } from '../../auth/sessao.js'
 import MenuArea from '../../components/MenuArea.jsx'
 
-/** Moldura da área da equipe. O corretor vê painel, ofertas e contratos; o admin vê também os usuários. */
+/** Moldura da área da equipe. O corretor vê painel, ofertas e contratos; o admin vê também imóveis e usuários. */
 export default function AreaAdmin() {
   const { sessao, usuario } = useAuth()
   const admin = sessao.perfil === PERFIS.ADMIN
@@ -12,7 +12,7 @@ export default function AreaAdmin() {
     { para: '/admin/ofertas', rotulo: 'Ofertas' },
     { para: '/admin/contratos', rotulo: 'Contratos' },
   ]
-  if (admin) itens.push({ para: '/admin/usuarios', rotulo: 'Usuários' })
+  if (admin) itens.push({ para: '/admin/imoveis', rotulo: 'Imóveis' }, { para: '/admin/usuarios', rotulo: 'Usuários' })
 
   return (
     <section>

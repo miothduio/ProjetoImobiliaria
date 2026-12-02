@@ -1,3 +1,5 @@
+import { normalizar } from './imovel.js'
+
 /** Rótulos e cores das situações de ofertas e contratos (iguais aos enums do backend). */
 
 export const SITUACOES_OFERTA = [
@@ -51,4 +53,17 @@ export function formatarDataHora(valor) {
   if (!valor) return null
   const data = new Date(valor)
   return Number.isNaN(data.getTime()) ? null : dataHora.format(data)
+}
+
+/** Situações que o fluxo de ofertas/contratos grava no imóvel (o banco antigo tem "Disponível" também). */
+export const SITUACOES_IMOVEL = [
+  { valor: 'DISPONIVEL', rotulo: 'Disponível', tom: 'ok' },
+  { valor: 'RESERVADO', rotulo: 'Reservado', tom: 'atencao' },
+  { valor: 'ALUGADO', rotulo: 'Alugado', tom: 'info' },
+  { valor: 'VENDIDO', rotulo: 'Vendido', tom: 'info' },
+]
+
+export function situacaoImovel(status) {
+  const chave = normalizar(status)
+  return SITUACOES_IMOVEL.find((s) => s.valor === chave) ?? { valor: chave, rotulo: status || 'Sem situação', tom: 'neutro' }
 }

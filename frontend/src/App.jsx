@@ -9,6 +9,8 @@ import NaoEncontrada from './pages/NaoEncontrada.jsx'
 import Vitrine from './pages/Vitrine.jsx'
 import AreaAdmin from './pages/admin/AreaAdmin.jsx'
 import ContratosEquipe from './pages/admin/ContratosEquipe.jsx'
+import ImovelForm from './pages/admin/ImovelForm.jsx'
+import Imoveis from './pages/admin/Imoveis.jsx'
 import OfertasEquipe from './pages/admin/OfertasEquipe.jsx'
 import PainelAdmin from './pages/admin/PainelAdmin.jsx'
 import Usuarios from './pages/admin/Usuarios.jsx'
@@ -46,6 +48,9 @@ export default function App() {
             <Route path="contratos" element={<ContratosEquipe />} />
             {/* só admin */}
             <Route element={<RotaProtegida perfis={PERFIS.ADMIN} />}>
+              <Route path="imoveis" element={<Imoveis />} />
+              <Route path="imoveis/novo" element={<ImovelForm />} />
+              <Route path="imoveis/:id/editar" element={<ImovelForm />} />
               <Route path="usuarios" element={<Usuarios />} />
             </Route>
           </Route>
