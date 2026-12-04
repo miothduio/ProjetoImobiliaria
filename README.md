@@ -8,6 +8,9 @@ imobiliaria/
 └── frontend/   Interface web (React 19 + Vite, React Router, Axios)
 ```
 
+- **Guia de implantação passo a passo:** [IMPLANTACAO.md](IMPLANTACAO.md)
+- **Vídeo de demonstração:** [docs/video-demonstracao.mp4](docs/video-demonstracao.mp4)
+
 ## Pré-requisitos
 
 - Java 17 ou superior (o Maven Wrapper `mvnw` já vem no projeto)
